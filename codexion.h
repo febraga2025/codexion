@@ -1,0 +1,61 @@
+#ifndef CODEXION_H
+# define CODEXION_H
+
+#include <pthread.h>
+#include <sys/time.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <string.h>
+
+
+typedef struct s_dongle
+{
+    int id;
+    int             is_available;
+    long long       last_released;
+    pthread_mutex_t lock;
+    pthread_cond_t  wait_cond;
+    t_coder     **heap;
+    int         scheduler;
+    int         heap_size;
+} t_dongle;
+
+typedef struct s_coder {
+    int id;
+    int time_compiled;
+    long long   last_compile_time;
+    long long   deadline;
+
+    t_dongle    *left_dongle;
+    t_dongle    *right_dongle;
+    struct s_data *data;
+    pthread_t thread;
+} t_coder;
+
+typedef struct s_data {
+    int num_coders;
+    long long   time_to_burnout;
+    long long   time_to_compile;
+    long long   time_to_debug;
+    long long   time_to_refactor;
+    int         compiles_required;
+    long long   dongle_cooldown;
+    int         scheduler;
+    long long   start_time;
+    int         sim_running;
+    
+    pthread_mutex_t sim_lock;
+    pthread_mutex_t print_lock;
+    pthread_t       monitor;
+
+    t_dongle        *dongles;
+    t_coder         *coders;
+} t_data;
+
+int       init_data_args(t_data *data, char **argv, int argc);
+int       init_all(t_data *data);
+long long get_current_time(void);
+void      ft_usleep(long long time_in_ms, t_data *data);
+
+#endif
