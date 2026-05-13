@@ -2,36 +2,39 @@
 #include <stdio.h>
 #include <unistd.h>
 
-int soma(int a, int b)
+int sum(int a, int b)
 {
     return a + b;
 }
 
-void avisar_ini()
+void show_start_message(void)
 {
-    printf(">> INICIANDO <<< \n");
+    printf(">> STARTING <<< \n");
 }
 
-void* minha_func(void* arg)
+void *worker(void *arg)
 {
-    avisar_ini();
-    int resul = soma(14, 3);
+    int result;
 
-    printf("A soma foi de %d \n", resul);
+    (void)arg;
+    show_start_message();
+    result = sum(14, 3);
+
+    printf("The sum is %d \n", result);
     
     return NULL;
 }
 
-int main()
+int main(void)
 {
     pthread_t t1;
     
-    pthread_create(&t1, NULL, minha_func, NULL);
+    pthread_create(&t1, NULL, worker, NULL);
     
     
     pthread_join(t1, NULL);
 
     
-    printf("Fim do programa! \n");
+    printf("Program finished! \n");
     return 0;
 }

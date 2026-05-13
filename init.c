@@ -12,6 +12,16 @@
 
 #include "codexion.h"
 
+static int init_dongle_heap(t_dongle *dongle, int capacity)
+{    
+    dongle->heap = malloc(sizeof(t_coder *) * capacity);
+    if (!dongle->heap)
+        return (0);
+    memset(dongle->heap, 0, sizeof(t_coder *) * capacity);
+    dongle->heap_size = 0;
+    return (1);
+}
+
 int init_dongles(t_data *data)
 {
     int i;
@@ -51,7 +61,8 @@ int init_coders(t_data *data)
 
         data->coders[i].left_dongle = &data->dongles[i];
         data->coders[i].right_dongle = &data->dongles[(i + 1) % data->num_coders];
-        if (!init_dongles_heap(&data->dongles[i], data->num_coders))
+        
+        if (!init_dongle_heap(&data->dongles[i], data->num_coders))
             return 0;
         i++;
     }
@@ -71,22 +82,6 @@ int init_all(t_data *data)
         return(0);        
     if (!init_coders(data))
         return(0);
-}
-
-static int init_dongle_heap(t_dongle *dongle, int capacity)
-{
-    int i;
-    i = 0;
     
-    dongle->heap = malloc(sizeof(t_coder *) * capacity);
-    if (!dongle->heap)
-        return NULL;
-    while (i < capacity)
-    {
-            dongle->heap[i] = NULL;
-            i++;
-    }
-    dongle->heap_size = 0;
     return (1);
- 
 }

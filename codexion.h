@@ -9,7 +9,6 @@
 /*   Updated: 2026/05/13 19:12:08 by febraga-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #ifndef CODEXION_H
 # define CODEXION_H
 
@@ -20,30 +19,31 @@
 #include <unistd.h>
 #include <string.h>
 
+typedef struct s_coder t_coder;
 
 typedef struct s_dongle
 {
-    int id;
+    int             id;
     int             is_available;
     long long       last_released;
     pthread_mutex_t lock;
     pthread_cond_t  wait_cond;
-    t_coder     **heap;
-    int         scheduler;
-    int         heap_size;
+    t_coder         **heap;
+    int             scheduler;
+    int             heap_size;
 } t_dongle;
 
-typedef struct s_coder {
-    int id;
-    int time_compiled;
+struct s_coder { 
+    int         id;
+    int         time_compiled;
     long long   last_compile_time;
     long long   deadline;
 
     t_dongle    *left_dongle;
     t_dongle    *right_dongle;
     struct s_data *data;
-    pthread_t thread;
-} t_coder;
+    pthread_t   thread;
+};
 
 typedef struct s_data {
     int num_coders;
@@ -69,5 +69,12 @@ int       init_data_args(t_data *data, char **argv, int argc);
 int       init_all(t_data *data);
 long long get_current_time(void);
 void      ft_usleep(long long time_in_ms, t_data *data);
+void request_dongles(t_coder *coder);
+void release_dongles(t_coder *coder);
+void *monitor_routine(void *arg);
+void *coder_routine(void *arg);
+void heap_push(t_dongle *dongle, t_coder *new_coder);
+void cleanup_all(t_data *data);
+t_coder *heap_pop(t_dongle *dongle);
 
 #endif

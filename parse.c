@@ -42,6 +42,7 @@ int check_scheduler(char *str)
 
 int init_data_args(t_data *data, char **argv, int argc)
 {
+    (void)argc;
     data->num_coders = convert_number(argv[1]);
     data->time_to_burnout = convert_number(argv[2]);
     data->time_to_compile = convert_number(argv[3]);
