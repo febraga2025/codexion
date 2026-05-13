@@ -54,7 +54,7 @@ void heap_push(t_dongle *dongle, t_coder *new_coder)
     while (i > 0)
     {
         p = (i - 1) / 2;
-        if (dongle->heap[i]->id < dongle->heap[p]->id)
+        if (priority(dongle->heap[i], dongle->heap[p], dongle->scheduler))
         {
             temp = dongle->heap[i];
             dongle->heap[i] = dongle->heap[p];
