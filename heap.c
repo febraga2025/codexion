@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   heap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: febraga- <febraga-@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/13 19:12:20 by febraga-          #+#    #+#             */
+/*   Updated: 2026/05/13 19:12:22 by febraga-         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "codexion.h"
 
 int priority(t_coder *a, t_coder *b, int scheduler)
@@ -48,6 +60,7 @@ void heap_push(t_dongle *dongle, t_coder *new_coder)
     int      p;
     t_coder  *temp;
 
+    new_coder->deadline = new_coder->last_compile_time + new_coder->data->time_to_burnout;
     i = dongle->heap_size;
     dongle->heap[i] = new_coder;
     dongle->heap_size++;
