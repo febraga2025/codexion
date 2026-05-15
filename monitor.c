@@ -1,66 +1,86 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
+/*                                                       :::      ::::::::    */
 /*   monitor.c                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: febraga- <febraga-@student.42porto.com>    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/13 19:12:33 by febraga-          #+#    #+#             */
-/*   Updated: 2026/05/13 19:12:35 by febraga-         ###   ########.fr       */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/05/13 19:12:33 by username         #+#    #+#              */
+/*   Updated: 2026/05/14 18:45:29 by febraga-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-void *monitor_routine(void *arg)
+static int	is_burned_out(t_data *data, int i)
 {
-    t_data *data = (t_data *)arg;
-    int i;
-    int finished_coders;
-    long long time_since_last_compile;
+	if (get_current_time() - data->coders[i].last_compile_time
+		< data->time_to_burnout)
+		return (0);
+	return (1);
+}
 
-    while (1)
-    {
-        i = 0;
-        finished_coders = 0;
-        while (i < data->num_coders)
-        {
-            // Lock to read coder data safely.
-            pthread_mutex_lock(&data->sim_lock);
+static void	print_burned_out(t_data *data, int i)
+{
+	pthread_mutex_lock(&data->print_lock);
+	printf("%lld %d burned out\n",
+		get_current_time() - data->start_time, data->coders[i].id);
+	data->sim_running = 0;
+	pthread_mutex_unlock(&data->print_lock);
+}
 
-            // 1. Burnout check.
-            time_since_last_compile = get_current_time() - data->coders[i].last_compile_time;
-            if (time_since_last_compile >= data->time_to_burnout)
-            {
-                // Lock printing so this message is the last one.
-                pthread_mutex_lock(&data->print_lock);
-                printf("%lld %d is burned out\n", get_current_time() - data->start_time, data->coders[i].id);
-                data->sim_running = 0; // Tell all threads to stop.
-                pthread_mutex_unlock(&data->print_lock);
-                
-                pthread_mutex_unlock(&data->sim_lock);
-                return (NULL); // The monitor exits.
-            }
+static int	all_coders_finished(t_data *data)
+{
+	int	i;
 
-            // 2. Success check.
-            if (data->coders[i].time_compiled >= data->compiles_required)
-                finished_coders++;
+	i = 0;
+	while (i < data->num_coders)
+	{
+		if (data->coders[i].time_compiled < data->compiles_required)
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
-            pthread_mutex_unlock(&data->sim_lock);
-            i++;
-        }
+static int	check_death(t_data *data)
+{
+	int	i;
 
-        // If the number of finished coders matches the total.
-        if (finished_coders == data->num_coders)
-        {
-            pthread_mutex_lock(&data->sim_lock);
-            data->sim_running = 0; // Stop the simulation cleanly.
-            pthread_mutex_unlock(&data->sim_lock);
-            return (NULL);
-        }
+	i = 0;
+	while (i < data->num_coders)
+	{
+		pthread_mutex_lock(&data->sim_lock);
+		if (data->coders[i].time_compiled < data->compiles_required
+			&& is_burned_out(data, i))
+		{
+			print_burned_out(data, i);
+			pthread_mutex_unlock(&data->sim_lock);
+			return (1);
+		}
+		pthread_mutex_unlock(&data->sim_lock);
+		i++;
+	}
+	return (0);
+}
 
-        // Small sleep so the monitor does not waste CPU.
-        usleep(1000); 
-    }
-    return (NULL);
+void	*monitor_routine(void *arg)
+{
+	t_data	*data;
+
+	data = (t_data *) arg;
+	while (1)
+	{
+		if (all_coders_finished(data))
+		{
+			pthread_mutex_lock(&data->sim_lock);
+			data->sim_running = 0;
+			pthread_mutex_unlock(&data->sim_lock);
+			return (NULL);
+		}
+		if (check_death(data))
+			return (NULL);
+		usleep(1000);
+	}
+	return (NULL);
 }

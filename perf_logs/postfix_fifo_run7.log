@@ -1,0 +1,66 @@
+1 2 has taken a dongle
+1 2 has taken a dongle
+1 2 is compiling
+1 1 has taken a dongle
+1 4 has taken a dongle
+1 4 has taken a dongle
+1 4 is compiling
+201 4 is debugging
+201 2 is debugging
+201 3 has taken a dongle
+201 1 has taken a dongle
+251 3 has taken a dongle
+251 3 is compiling
+251 1 is compiling
+401 4 is refactoring
+401 2 is refactoring
+451 1 is debugging
+451 5 has taken a dongle
+451 3 is debugging
+501 5 has taken a dongle
+501 5 is compiling
+601 4 has taken a dongle
+601 2 has taken a dongle
+601 2 has taken a dongle
+601 2 is compiling
+651 3 is refactoring
+651 1 is refactoring
+701 5 is debugging
+701 4 has taken a dongle
+751 4 is compiling
+801 2 is debugging
+851 1 has taken a dongle
+851 1 has taken a dongle
+851 1 is compiling
+851 3 has taken a dongle
+901 5 is refactoring
+951 4 is debugging
+951 3 has taken a dongle
+1001 2 is refactoring
+1001 3 is compiling
+1051 1 is debugging
+1101 5 has taken a dongle
+1101 5 has taken a dongle
+1101 5 is compiling
+1151 4 is refactoring
+1201 2 has taken a dongle
+1201 3 is debugging
+1201 2 has taken a dongle
+1251 1 is refactoring
+1251 2 is compiling
+1301 5 is debugging
+1351 4 has taken a dongle
+1351 4 has taken a dongle
+1351 4 is compiling
+1401 3 is refactoring
+1451 1 has taken a dongle
+1451 1 has taken a dongle
+1501 1 is compiling
+1501 5 is refactoring
+1601 3 has taken a dongle
+1601 3 has taken a dongle
+1601 3 is compiling
+1701 5 has taken a dongle
+1751 5 has taken a dongle
+1751 5 is compiling
+Simulation finished.

@@ -1,0 +1,66 @@
+0 1 has taken a dongle
+0 1 has taken a dongle
+0 1 is compiling
+0 3 has taken a dongle
+0 3 has taken a dongle
+0 3 is compiling
+200 3 is debugging
+200 4 has taken a dongle
+200 1 is debugging
+200 2 has taken a dongle
+200 5 has taken a dongle
+250 2 has taken a dongle
+250 2 is compiling
+250 5 has taken a dongle
+250 5 is compiling
+400 1 is refactoring
+400 3 is refactoring
+450 5 is debugging
+450 2 is debugging
+450 4 has taken a dongle
+500 4 is compiling
+600 1 has taken a dongle
+600 1 has taken a dongle
+600 1 is compiling
+600 3 has taken a dongle
+650 2 is refactoring
+650 5 is refactoring
+700 4 is debugging
+700 3 has taken a dongle
+750 3 is compiling
+800 1 is debugging
+850 2 has taken a dongle
+850 5 has taken a dongle
+850 5 has taken a dongle
+850 5 is compiling
+900 4 is refactoring
+950 3 is debugging
+950 2 has taken a dongle
+1000 1 is refactoring
+1000 2 is compiling
+1050 5 is debugging
+1100 4 has taken a dongle
+1100 4 has taken a dongle
+1100 4 is compiling
+1150 3 is refactoring
+1200 1 has taken a dongle
+1200 2 is debugging
+1200 1 has taken a dongle
+1250 5 is refactoring
+1250 1 is compiling
+1300 4 is debugging
+1350 3 has taken a dongle
+1350 3 has taken a dongle
+1350 3 is compiling
+1400 2 is refactoring
+1450 5 has taken a dongle
+1500 4 is refactoring
+1500 5 has taken a dongle
+1500 5 is compiling
+1600 2 has taken a dongle
+1600 2 has taken a dongle
+1600 2 is compiling
+1700 4 has taken a dongle
+1700 4 has taken a dongle
+1750 4 is compiling
+Simulation finished.

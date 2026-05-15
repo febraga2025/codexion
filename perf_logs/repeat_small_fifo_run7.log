@@ -1,0 +1,23 @@
+0 1 has taken a dongle
+0 3 has taken a dongle
+0 4 has taken a dongle
+0 4 has taken a dongle
+0 4 is compiling
+0 2 has taken a dongle
+200 4 is debugging
+200 3 has taken a dongle
+250 3 is compiling
+400 4 is refactoring
+450 3 is debugging
+450 2 has taken a dongle
+500 2 is compiling
+600 4 has taken a dongle
+600 4 has taken a dongle
+600 4 is compiling
+650 3 is refactoring
+700 2 is debugging
+700 1 has taken a dongle
+750 1 is compiling
+800 4 is debugging
+800 5 burned out
+Simulation finished.

@@ -1,0 +1,13 @@
+one_fifo|rc=0|elapsed_ms=805|compiling=0|debugging=0|refactoring=0|burnout=1|finished=1
+one_edf|rc=0|elapsed_ms=808|compiling=0|debugging=0|refactoring=0|burnout=1|finished=1
+small_fifo|rc=0|elapsed_ms=806|compiling=5|debugging=3|refactoring=2|burnout=1|finished=1
+small_edf|rc=0|elapsed_ms=2204|compiling=15|debugging=10|refactoring=10|burnout=0|finished=1
+tight_fifo|rc=0|elapsed_ms=316|compiling=3|debugging=1|refactoring=0|burnout=1|finished=1
+tight_edf|rc=0|elapsed_ms=313|compiling=4|debugging=2|refactoring=0|burnout=1|finished=1
+highcool_fifo|rc=0|elapsed_ms=1202|compiling=8|debugging=7|refactoring=6|burnout=1|finished=1
+highcool_edf|rc=0|elapsed_ms=1203|compiling=11|debugging=10|refactoring=10|burnout=1|finished=1
+stress_fifo|rc=0|elapsed_ms=1636|compiling=250|debugging=200|refactoring=200|burnout=0|finished=1
+stress_edf|rc=0|elapsed_ms=1750|compiling=250|debugging=200|refactoring=200|burnout=0|finished=1
+zero_fifo|rc=0|elapsed_ms=8|compiling=0|debugging=0|refactoring=0|burnout=0|finished=1
+zero_edf|rc=0|elapsed_ms=8|compiling=0|debugging=0|refactoring=0|burnout=0|finished=1
+invalid_scheduler|rc=1|elapsed_ms=na|compiling=0|debugging=0|refactoring=0|burnout=0|finished=0
