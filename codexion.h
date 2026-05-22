@@ -27,6 +27,7 @@ typedef struct s_dongle
 	int				id;
 	int				is_available;
 	long long		last_released;
+	long long		request_counter;
 	pthread_mutex_t	lock;
 	pthread_cond_t	wait_cond;
 	t_coder			**heap;
@@ -40,6 +41,7 @@ struct s_coder
 	int				time_compiled;
 	long long		last_compile_time;
 	long long		deadline;
+	long long		request_seq;
 	pthread_t		thread;
 	t_dongle		*left_dongle;
 	t_dongle		*right_dongle;

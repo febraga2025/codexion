@@ -44,15 +44,27 @@ static void	release_single_dongle(t_dongle *dongle)
 	pthread_mutex_unlock(&dongle->lock);
 }
 
+static void	wait_single_coder_end(t_coder *coder)
+{
+	int	running;
+
+	while (1)
+	{
+		pthread_mutex_lock(&coder->data->sim_lock);
+		running = coder->data->sim_running;
+		pthread_mutex_unlock(&coder->data->sim_lock);
+		if (!running)
+			break ;
+		usleep(500);
+	}
+}
+
 void	request_dongles(t_coder *coder)
 {
 	if (coder->left_dongle == coder->right_dongle)
 	{
 		request_single_dongle(coder, coder->left_dongle);
-		while (coder->data->sim_running)
-		{
-			usleep(500);
-		}
+		wait_single_coder_end(coder);
 		return ;
 	}
 	if (coder->left_dongle->id < coder->right_dongle->id)

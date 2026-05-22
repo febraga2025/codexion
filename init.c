@@ -35,6 +35,7 @@ int	init_dongles(t_data *data)
 		data->dongles[i].id = i;
 		data->dongles[i].is_available = 1;
 		data->dongles[i].last_released = 0;
+		data->dongles[i].request_counter = 0;
 		if (pthread_mutex_init(&data->dongles[i].lock, NULL) != 0)
 			return (0);
 		if (pthread_cond_init(&data->dongles[i].wait_cond, NULL) != 0)
@@ -57,6 +58,7 @@ int	init_coders(t_data *data)
 		data->coders[i].id = i + 1;
 		data->coders[i].time_compiled = 0;
 		data->coders[i].last_compile_time = 0;
+		data->coders[i].request_seq = 0;
 		data->coders[i].data = data;
 		data->coders[i].left_dongle = &data->dongles[i];
 		data->coders[i].right_dongle = &data->dongles[

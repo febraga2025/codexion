@@ -16,13 +16,15 @@ void	print_status(t_coder *coder, char *status)
 {
 	long long	timestamp;
 
-	pthread_mutex_lock(&coder->data->print_lock);
+	pthread_mutex_lock(&coder->data->sim_lock);
 	if (coder->data->sim_running)
 	{
+		pthread_mutex_lock(&coder->data->print_lock);
 		timestamp = get_current_time() - coder->data->start_time;
 		printf("%lld %d %s\n", timestamp, coder->id, status);
+		pthread_mutex_unlock(&coder->data->print_lock);
 	}
-	pthread_mutex_unlock(&coder->data->print_lock);
+	pthread_mutex_unlock(&coder->data->sim_lock);
 }
 
 static void	do_compile_cycle(t_coder *coder, t_data *data)

@@ -24,13 +24,10 @@ static void	swap_nodes(t_coder **heap, int i, int j)
 int	priority(t_coder *a, t_coder *b, int scheduler)
 {
 	if (scheduler == 1)
-	{
-		return (a->id < b->id);
-	}
-	else
-	{
-		return (a->deadline < b->deadline);
-	}
+		return (a->request_seq < b->request_seq);
+	if (a->deadline == b->deadline)
+		return (a->request_seq < b->request_seq);
+	return (a->deadline < b->deadline);
 }
 
 void	sift_down(t_dongle *dongle, int i)
@@ -68,6 +65,8 @@ void	heap_push(t_dongle *dongle, t_coder *new_coder)
 
 	new_coder->deadline = new_coder->last_compile_time
 		+ new_coder->data->time_to_burnout;
+	new_coder->request_seq = dongle->request_counter;
+	dongle->request_counter++;
 	i = dongle->heap_size;
 	dongle->heap[i] = new_coder;
 	dongle->heap_size++;

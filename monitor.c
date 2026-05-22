@@ -22,25 +22,37 @@ static int	is_burned_out(t_data *data, int i)
 
 static void	print_burned_out(t_data *data, int i)
 {
-	pthread_mutex_lock(&data->print_lock);
-	printf("%lld %d burned out\n",
-		get_current_time() - data->start_time, data->coders[i].id);
-	data->sim_running = 0;
-	pthread_mutex_unlock(&data->print_lock);
+	pthread_mutex_lock(&data->sim_lock);
+	if (data->sim_running)
+	{
+		data->sim_running = 0;
+		pthread_mutex_lock(&data->print_lock);
+		printf("%lld %d burned out\n",
+			get_current_time() - data->start_time, data->coders[i].id);
+		pthread_mutex_unlock(&data->print_lock);
+	}
+	pthread_mutex_unlock(&data->sim_lock);
 }
 
 static int	all_coders_finished(t_data *data)
 {
 	int	i;
+	int	finished;
 
+	finished = 1;
+	pthread_mutex_lock(&data->sim_lock);
 	i = 0;
 	while (i < data->num_coders)
 	{
 		if (data->coders[i].time_compiled < data->compiles_required)
-			return (0);
+		{
+			finished = 0;
+			break ;
+		}
 		i++;
 	}
-	return (1);
+	pthread_mutex_unlock(&data->sim_lock);
+	return (finished);
 }
 
 static int	check_death(t_data *data)
@@ -54,8 +66,8 @@ static int	check_death(t_data *data)
 		if (data->coders[i].time_compiled < data->compiles_required
 			&& is_burned_out(data, i))
 		{
-			print_burned_out(data, i);
 			pthread_mutex_unlock(&data->sim_lock);
+			print_burned_out(data, i);
 			return (1);
 		}
 		pthread_mutex_unlock(&data->sim_lock);

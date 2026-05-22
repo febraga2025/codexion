@@ -1,4 +1,0 @@
-repeat_small_fifo|runs=20|ok=20|burnout_events=11|avg_ms=1633
-repeat_small_edf|runs=20|ok=20|burnout_events=7|avg_ms=1675
-repeat_stress_fifo|runs=20|ok=20|burnout_events=0|avg_ms=1798
-repeat_stress_edf|runs=20|ok=20|burnout_events=0|avg_ms=1733

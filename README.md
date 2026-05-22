@@ -43,22 +43,25 @@ valgrind --leak-check=full ./codexion <args>
 ## Blocking Cases Handled
 
 - Deadlock prevention: dongles are always requested in a deterministic order based on their IDs, which avoids circular wait.
-- Starvation prevention: the custom heap supports fair arbitration through `fifo` and `edf` scheduling policies.
+- Fair arbitration: each dongle uses a custom heap queue with two policies.
+	- `fifo`: priority is based on request arrival order (`request_seq`), not coder ID.
+	- `edf`: priority is based on earliest deadline (`last_compile_time + time_to_burnout`), with deterministic tie-break by `request_seq`.
 - Cooldown handling: each dongle stores its last release time and cannot be reused until the cooldown period has elapsed.
 - Precise burnout detection: a dedicated monitor thread checks coder deadlines continuously and reports burnout with minimal delay.
 - Log serialization: a dedicated print mutex ensures that status messages never interleave on the same line.
+- Race-condition prevention: shared simulation state (`sim_running`, compile counters, timestamps) is always read/written under `sim_lock`.
 - Memory management: all allocated memory is released through a centralized cleanup routine, including coder arrays, dongles, heaps, mutexes, and condition variables.
 
 ## Thread Synchronization Mechanisms
 
-- `pthread_mutex_t` protects shared state such as dongle availability, simulation status, and printed output.
+- `pthread_mutex_t` protects shared state such as dongle availability (`dongle->lock`), simulation status (`sim_lock`), and printed output (`print_lock`).
 - `pthread_cond_t` coordinates the waiting queue for each dongle so coders can sleep efficiently until they are allowed to proceed.
-- The monitor thread reads shared timestamps under synchronization to detect burnout consistently.
-- The coder threads update their own state while holding the appropriate locks, which prevents race conditions when multiple coders request the same dongle.
+- The monitor thread reads shared timestamps/counters under `sim_lock` to detect burnout and completion consistently.
+- Coder threads update `last_compile_time` and `time_compiled` under `sim_lock`, while request arbitration is protected by each dongle's lock.
 
 Example of how synchronization is used:
 
-- A coder locks a dongle, inserts itself into the heap, and waits on the condition variable if it is not the current priority owner.
+- A coder locks a dongle, stores a monotonic `request_seq`, inserts itself into the heap, and waits on the condition variable if it is not the current priority owner.
 - When a dongle is released, the condition variable wakes the waiting coders so the heap can be checked again.
 - The monitor thread can stop the full simulation by changing the shared running flag under lock.
 
